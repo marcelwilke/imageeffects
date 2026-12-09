@@ -1,0 +1,161 @@
+Begin Object Class=/Script/UnrealEd.MaterialGraphNode Name="MaterialGraphNode_0"
+   Begin Object Class=/Script/Engine.MaterialExpressionCustom Name="MaterialExpressionCustom_0"
+   End Object
+   Begin Object Name="MaterialExpressionCustom_0"
+      Code="// =====================================================================\n// CamFX :: 33 ISP-Rauschunterdrueckung (\"Aquarell\"-Look, Farbbluten)\n// ---------------------------------------------------------------------\n// Kamera-ISPs entrauschen Luma vorsichtig (kantenerhaltend) und Chroma\n// sehr aggressiv. Folge: wachsige Flaechen, verlorene Feintextur und\n// Farbe, die ueber Kanten \"blutet\". Bilateralfilter in YCbCr.\n// UE 5.7 | Post Process | Custom Node | Output: CMOT Float3\n// Empfohlene Blendable Location: After Tonemapping (Display-Werte 0..1)\n// ---------------------------------------------------------------------\n// @Input UV            TexCoord\n// @Input Scene         SceneTexture\n// @Input ViewSize      ViewSize\n// @Param LumaDenoise   0.4   0   1    Luma-Glaettung\n// @Param ChromaDenoise 0.8   0   1    Chroma-Glaettung\n// @Param Radius        3.0   0.5 12   Filterradius (px)\n// @Param RangeSigma    0.06  0.005 0.5 Kantenschwelle (kleiner = kantentreuer)\n// @Output Float3\n// =====================================================================\n\nstruct CamFX\n{\n    float3 S(float2 uv)\n    {\n        float2 b = ClampSceneTextureUV(ViewportUVToSceneTextureUV(uv, 14), 14);\n        return SceneTextureLookup(b, 14, true).rgb;\n    }\n    float3 ToYCC(float3 c)\n    {\n        return float3(dot(c, float3(0.299, 0.587, 0.114)),\n                      dot(c, float3(-0.168736, -0.331264, 0.5)),\n                      dot(c, float3(0.5, -0.418688, -0.081312)));\n    }\n    float3 ToRGB(float3 y)\n    {\n        return float3(y.x + 1.402 * y.z,\n                      y.x - 0.344136 * y.y - 0.714136 * y.z,\n                      y.x + 1.772 * y.y);\n    }\n};\n\nCamFX fx;\nfloat3 y0 = fx.ToYCC(fx.S(UV));\nfloat  ya = 0.0, wy = 0.0;\nfloat2 ca = 0.0;\nfloat  wc = 0.0;\nfloat  is2 = 1.0 / (2.0 * RangeSigma * RangeSigma);\nfloat  ic2 = is2 / 16.0;               // Chroma ignoriert Kanten weitgehend\nfloat  st  = Radius / 3.0;\n[loop] for (int jj = -3; jj <= 3; jj++)\n{\n    [loop] for (int ii = -3; ii <= 3; ii++)\n    {\n        float3 yc = fx.ToYCC(fx.S(UV + float2(ii, jj) * st / ViewSize));\n        float  ws = exp(-(ii * ii + jj * jj) / 4.5);\n        float  dl = yc.x - y0.x;\n        float  w1 = ws * exp(-dl * dl * is2);\n        float  w2 = ws * exp(-dl * dl * ic2);\n        ya += yc.x * w1;  wy += w1;\n        ca += yc.yz * w2; wc += w2;\n    }\n}\nfloat3 o = float3(lerp(y0.x, ya / wy, LumaDenoise), lerp(y0.yz, ca / wc, ChromaDenoise));\nreturn fx.ToRGB(o);\n"
+      OutputType=CMOT_Float3
+      Description="CamFX 33_Denoise_Smear"
+      Inputs(0)=(InputName="UV")
+      Inputs(1)=(InputName="Scene")
+      Inputs(2)=(InputName="ViewSize")
+      Inputs(3)=(InputName="LumaDenoise")
+      Inputs(4)=(InputName="ChromaDenoise")
+      Inputs(5)=(InputName="Radius")
+      Inputs(6)=(InputName="RangeSigma")
+      MaterialExpressionEditorX=0
+      MaterialExpressionEditorY=0
+      MaterialExpressionGuid=B8C159A20CA246A0A4111DC191E8EB2A
+   End Object
+   MaterialExpression="/Script/Engine.MaterialExpressionCustom'MaterialExpressionCustom_0'"
+   NodePosX=0
+   NodePosY=0
+   NodeGuid=4E16F0B4542E437C84B88F3657D80F55
+   CustomProperties Pin (PinId=C197D66DDB964CB0A91E3519304F41B4,PinName="UV",PinType.PinCategory="required",PinType.PinSubCategory="",PinType.PinSubCategoryObject=None,PinType.PinSubCategoryMemberReference=(),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=False,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,LinkedTo=(MaterialGraphNode_1 41DB92CE54F6403C9CDD4342995196FE,),PersistentGuid=00000000000000000000000000000000,bHidden=False,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=False,bOrphanedPin=False,)
+   CustomProperties Pin (PinId=F918F08A460F471BB554341EBE623C46,PinName="Scene",PinType.PinCategory="required",PinType.PinSubCategory="",PinType.PinSubCategoryObject=None,PinType.PinSubCategoryMemberReference=(),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=False,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,LinkedTo=(MaterialGraphNode_2 C6EEDA36987045B69B00C80F0696D6B5,),PersistentGuid=00000000000000000000000000000000,bHidden=False,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=False,bOrphanedPin=False,)
+   CustomProperties Pin (PinId=C56C3415B7EE4B7F99AA8C4AE2D39C1E,PinName="ViewSize",PinType.PinCategory="required",PinType.PinSubCategory="",PinType.PinSubCategoryObject=None,PinType.PinSubCategoryMemberReference=(),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=False,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,LinkedTo=(MaterialGraphNode_3 9813F05051ED4C48AA4D32F651F309A9,),PersistentGuid=00000000000000000000000000000000,bHidden=False,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=False,bOrphanedPin=False,)
+   CustomProperties Pin (PinId=5D416D1381364F8F9AEBA1F8DFDEC37F,PinName="LumaDenoise",PinType.PinCategory="required",PinType.PinSubCategory="",PinType.PinSubCategoryObject=None,PinType.PinSubCategoryMemberReference=(),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=False,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,LinkedTo=(MaterialGraphNode_4 E517B3A69ED4483A953A8F91934D258B,),PersistentGuid=00000000000000000000000000000000,bHidden=False,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=False,bOrphanedPin=False,)
+   CustomProperties Pin (PinId=A312FE0DFE7C4D83A43DC0FF04B3A7FB,PinName="ChromaDenoise",PinType.PinCategory="required",PinType.PinSubCategory="",PinType.PinSubCategoryObject=None,PinType.PinSubCategoryMemberReference=(),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=False,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,LinkedTo=(MaterialGraphNode_5 9AF357AFDA0047FDB4DF8AC642B07C42,),PersistentGuid=00000000000000000000000000000000,bHidden=False,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=False,bOrphanedPin=False,)
+   CustomProperties Pin (PinId=C257274C64884213B0584518EAFE00A4,PinName="Radius",PinType.PinCategory="required",PinType.PinSubCategory="",PinType.PinSubCategoryObject=None,PinType.PinSubCategoryMemberReference=(),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=False,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,LinkedTo=(MaterialGraphNode_6 4445C7F124DF4934BC73CB3896ABB97A,),PersistentGuid=00000000000000000000000000000000,bHidden=False,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=False,bOrphanedPin=False,)
+   CustomProperties Pin (PinId=6B3BC555C90E4F8280615B80A330440D,PinName="RangeSigma",PinType.PinCategory="required",PinType.PinSubCategory="",PinType.PinSubCategoryObject=None,PinType.PinSubCategoryMemberReference=(),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=False,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,LinkedTo=(MaterialGraphNode_7 319E877AFDB64A57871169D375AAE8FD,),PersistentGuid=00000000000000000000000000000000,bHidden=False,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=False,bOrphanedPin=False,)
+   CustomProperties Pin (PinId=0BD10DCB41AC4C81A389D8376F9ED29D,PinName="Output",Direction="EGPD_Output",PinType.PinCategory="",PinType.PinSubCategory="",PinType.PinSubCategoryObject=None,PinType.PinSubCategoryMemberReference=(),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=False,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,PersistentGuid=00000000000000000000000000000000,bHidden=False,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=False,bOrphanedPin=False,)
+End Object
+Begin Object Class=/Script/UnrealEd.MaterialGraphNode Name="MaterialGraphNode_1"
+   Begin Object Class=/Script/Engine.MaterialExpressionTextureCoordinate Name="MaterialExpressionTextureCoordinate_1"
+   End Object
+   Begin Object Name="MaterialExpressionTextureCoordinate_1"
+      MaterialExpressionEditorX=-900
+      MaterialExpressionEditorY=-280
+      MaterialExpressionGuid=7CB321CCF5A342D29E96E0B202CAF366
+   End Object
+   MaterialExpression="/Script/Engine.MaterialExpressionTextureCoordinate'MaterialExpressionTextureCoordinate_1'"
+   NodePosX=-900
+   NodePosY=-280
+   NodeGuid=CDC219E3BB104C24AA132A0048501731
+   CustomProperties Pin (PinId=41DB92CE54F6403C9CDD4342995196FE,PinName="Output",Direction="EGPD_Output",PinType.PinCategory="",PinType.PinSubCategory="",PinType.PinSubCategoryObject=None,PinType.PinSubCategoryMemberReference=(),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=False,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,LinkedTo=(MaterialGraphNode_0 C197D66DDB964CB0A91E3519304F41B4,),PersistentGuid=00000000000000000000000000000000,bHidden=False,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=False,bOrphanedPin=False,)
+End Object
+Begin Object Class=/Script/UnrealEd.MaterialGraphNode Name="MaterialGraphNode_2"
+   Begin Object Class=/Script/Engine.MaterialExpressionSceneTexture Name="MaterialExpressionSceneTexture_2"
+   End Object
+   Begin Object Name="MaterialExpressionSceneTexture_2"
+      SceneTextureId=PPI_PostProcessInput0
+      MaterialExpressionEditorX=-900
+      MaterialExpressionEditorY=-120
+      MaterialExpressionGuid=91A27ACA60F4497181CF39AE1D83F9B6
+   End Object
+   MaterialExpression="/Script/Engine.MaterialExpressionSceneTexture'MaterialExpressionSceneTexture_2'"
+   NodePosX=-900
+   NodePosY=-120
+   NodeGuid=28BCE6E26C654E7983EF7CC127D80873
+   CustomProperties Pin (PinId=6FDEA01D8392414EAEB5552936BAF622,PinName="UV",PinType.PinCategory="required",PinType.PinSubCategory="",PinType.PinSubCategoryObject=None,PinType.PinSubCategoryMemberReference=(),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=False,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,PersistentGuid=00000000000000000000000000000000,bHidden=False,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=False,bOrphanedPin=False,)
+   CustomProperties Pin (PinId=C6EEDA36987045B69B00C80F0696D6B5,PinName="Color",Direction="EGPD_Output",PinType.PinCategory="",PinType.PinSubCategory="",PinType.PinSubCategoryObject=None,PinType.PinSubCategoryMemberReference=(),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=False,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,LinkedTo=(MaterialGraphNode_0 F918F08A460F471BB554341EBE623C46,),PersistentGuid=00000000000000000000000000000000,bHidden=False,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=False,bOrphanedPin=False,)
+   CustomProperties Pin (PinId=F00EFF2EF75849689B945F218A8E6A73,PinName="Size",Direction="EGPD_Output",PinType.PinCategory="",PinType.PinSubCategory="",PinType.PinSubCategoryObject=None,PinType.PinSubCategoryMemberReference=(),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=False,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,PersistentGuid=00000000000000000000000000000000,bHidden=False,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=False,bOrphanedPin=False,)
+   CustomProperties Pin (PinId=5966ACB183B44C30AE4EA5DA404AA633,PinName="InvSize",Direction="EGPD_Output",PinType.PinCategory="",PinType.PinSubCategory="",PinType.PinSubCategoryObject=None,PinType.PinSubCategoryMemberReference=(),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=False,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,PersistentGuid=00000000000000000000000000000000,bHidden=False,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=False,bOrphanedPin=False,)
+End Object
+Begin Object Class=/Script/UnrealEd.MaterialGraphNode Name="MaterialGraphNode_3"
+   Begin Object Class=/Script/Engine.MaterialExpressionViewSize Name="MaterialExpressionViewSize_3"
+   End Object
+   Begin Object Name="MaterialExpressionViewSize_3"
+      MaterialExpressionEditorX=-900
+      MaterialExpressionEditorY=40
+      MaterialExpressionGuid=B5A13D535AC64276A57B6E1BA5A8BDC9
+   End Object
+   MaterialExpression="/Script/Engine.MaterialExpressionViewSize'MaterialExpressionViewSize_3'"
+   NodePosX=-900
+   NodePosY=40
+   NodeGuid=D11A111FEC7A49FDAC25C25637159ACB
+   CustomProperties Pin (PinId=9813F05051ED4C48AA4D32F651F309A9,PinName="Output",Direction="EGPD_Output",PinType.PinCategory="",PinType.PinSubCategory="",PinType.PinSubCategoryObject=None,PinType.PinSubCategoryMemberReference=(),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=False,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,LinkedTo=(MaterialGraphNode_0 C56C3415B7EE4B7F99AA8C4AE2D39C1E,),PersistentGuid=00000000000000000000000000000000,bHidden=False,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=False,bOrphanedPin=False,)
+End Object
+Begin Object Class=/Script/UnrealEd.MaterialGraphNode Name="MaterialGraphNode_4"
+   Begin Object Class=/Script/Engine.MaterialExpressionScalarParameter Name="MaterialExpressionScalarParameter_4"
+   End Object
+   Begin Object Name="MaterialExpressionScalarParameter_4"
+      DefaultValue=0.400000
+      ParameterName="LumaDenoise"
+      SliderMin=0.000000
+      SliderMax=1.000000
+      Group="33_Denoise_Smear"
+      Desc="Luma-Glaettung"
+      ExpressionGUID=8F86573EEF8A4E3EAE6628E800EFB57C
+      MaterialExpressionEditorX=-450
+      MaterialExpressionEditorY=-280
+      MaterialExpressionGuid=2D4AF240C2A446A4B3D762030409BC36
+   End Object
+   MaterialExpression="/Script/Engine.MaterialExpressionScalarParameter'MaterialExpressionScalarParameter_4'"
+   NodePosX=-450
+   NodePosY=-280
+   NodeGuid=E3BE368F717649B29D96B385B8857F2D
+   CustomProperties Pin (PinId=E517B3A69ED4483A953A8F91934D258B,PinName="Output",Direction="EGPD_Output",PinType.PinCategory="",PinType.PinSubCategory="",PinType.PinSubCategoryObject=None,PinType.PinSubCategoryMemberReference=(),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=False,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,LinkedTo=(MaterialGraphNode_0 5D416D1381364F8F9AEBA1F8DFDEC37F,),PersistentGuid=00000000000000000000000000000000,bHidden=False,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=False,bOrphanedPin=False,)
+End Object
+Begin Object Class=/Script/UnrealEd.MaterialGraphNode Name="MaterialGraphNode_5"
+   Begin Object Class=/Script/Engine.MaterialExpressionScalarParameter Name="MaterialExpressionScalarParameter_5"
+   End Object
+   Begin Object Name="MaterialExpressionScalarParameter_5"
+      DefaultValue=0.800000
+      ParameterName="ChromaDenoise"
+      SliderMin=0.000000
+      SliderMax=1.000000
+      Group="33_Denoise_Smear"
+      Desc="Chroma-Glaettung"
+      ExpressionGUID=A2A17740DA704DDC80AD138E4706CE54
+      MaterialExpressionEditorX=-450
+      MaterialExpressionEditorY=-190
+      MaterialExpressionGuid=193FA081562549F193346E7512BDD3E4
+   End Object
+   MaterialExpression="/Script/Engine.MaterialExpressionScalarParameter'MaterialExpressionScalarParameter_5'"
+   NodePosX=-450
+   NodePosY=-190
+   NodeGuid=63A5D21627CD46E0BD4EC7DB2547FB82
+   CustomProperties Pin (PinId=9AF357AFDA0047FDB4DF8AC642B07C42,PinName="Output",Direction="EGPD_Output",PinType.PinCategory="",PinType.PinSubCategory="",PinType.PinSubCategoryObject=None,PinType.PinSubCategoryMemberReference=(),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=False,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,LinkedTo=(MaterialGraphNode_0 A312FE0DFE7C4D83A43DC0FF04B3A7FB,),PersistentGuid=00000000000000000000000000000000,bHidden=False,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=False,bOrphanedPin=False,)
+End Object
+Begin Object Class=/Script/UnrealEd.MaterialGraphNode Name="MaterialGraphNode_6"
+   Begin Object Class=/Script/Engine.MaterialExpressionScalarParameter Name="MaterialExpressionScalarParameter_6"
+   End Object
+   Begin Object Name="MaterialExpressionScalarParameter_6"
+      DefaultValue=3.000000
+      ParameterName="Radius"
+      SliderMin=0.500000
+      SliderMax=12.000000
+      Group="33_Denoise_Smear"
+      Desc="Filterradius (px)"
+      ExpressionGUID=37925591C2554E6599E6305D9221C062
+      MaterialExpressionEditorX=-450
+      MaterialExpressionEditorY=-100
+      MaterialExpressionGuid=B610DBFEE4194E8CAA57C31A3A935A20
+   End Object
+   MaterialExpression="/Script/Engine.MaterialExpressionScalarParameter'MaterialExpressionScalarParameter_6'"
+   NodePosX=-450
+   NodePosY=-100
+   NodeGuid=7C25CC9823F7449CBA27C90642404C86
+   CustomProperties Pin (PinId=4445C7F124DF4934BC73CB3896ABB97A,PinName="Output",Direction="EGPD_Output",PinType.PinCategory="",PinType.PinSubCategory="",PinType.PinSubCategoryObject=None,PinType.PinSubCategoryMemberReference=(),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=False,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,LinkedTo=(MaterialGraphNode_0 C257274C64884213B0584518EAFE00A4,),PersistentGuid=00000000000000000000000000000000,bHidden=False,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=False,bOrphanedPin=False,)
+End Object
+Begin Object Class=/Script/UnrealEd.MaterialGraphNode Name="MaterialGraphNode_7"
+   Begin Object Class=/Script/Engine.MaterialExpressionScalarParameter Name="MaterialExpressionScalarParameter_7"
+   End Object
+   Begin Object Name="MaterialExpressionScalarParameter_7"
+      DefaultValue=0.060000
+      ParameterName="RangeSigma"
+      SliderMin=0.005000
+      SliderMax=0.500000
+      Group="33_Denoise_Smear"
+      Desc="Kantenschwelle (kleiner = kantentreuer)"
+      ExpressionGUID=9F30F1F8E36E435D8D2B74E58406970D
+      MaterialExpressionEditorX=-450
+      MaterialExpressionEditorY=-10
+      MaterialExpressionGuid=B4979770889B45A8B79E21E89B5A28B8
+   End Object
+   MaterialExpression="/Script/Engine.MaterialExpressionScalarParameter'MaterialExpressionScalarParameter_7'"
+   NodePosX=-450
+   NodePosY=-10
+   NodeGuid=59EF84471B5E49CEB4AF73B3AE3D5D81
+   CustomProperties Pin (PinId=319E877AFDB64A57871169D375AAE8FD,PinName="Output",Direction="EGPD_Output",PinType.PinCategory="",PinType.PinSubCategory="",PinType.PinSubCategoryObject=None,PinType.PinSubCategoryMemberReference=(),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=False,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,LinkedTo=(MaterialGraphNode_0 6B3BC555C90E4F8280615B80A330440D,),PersistentGuid=00000000000000000000000000000000,bHidden=False,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=False,bOrphanedPin=False,)
+End Object
