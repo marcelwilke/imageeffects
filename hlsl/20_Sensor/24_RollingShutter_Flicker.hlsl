@@ -36,10 +36,20 @@ struct CamFX
 };
 
 CamFX fx;
+// Pre-Exposure: PostProcessInput0 ist vor dem Tonemapper "pre-exposed",
+// der Material-Ausgang wird von UE wieder mit PreExposure multipliziert.
+// Wir rechnen intern im pre-exposed Raum (Mittelgrau ~0.18) und geben
+// am Ende durch PX geteilt zurueck. After Tonemapping: PX = 1.
+#if POST_PROCESS_MATERIAL_BEFORE_TONEMAP
+float PX = View.PreExposure;
+#else
+float PX = 1.0;
+#endif
+
 float t     = UV.y;                         // Auslesezeitpunkt der Zeile (0 oben .. 1 unten)
 float frame = floor(TimeSec * FPS);
 float dx    = Skew * (t - 0.5) + Jello * sin(6.2831853 * (JelloFreq * t + TimeSec * VibrationHz));
 float2 suv  = float2(UV.x + dx / ViewSize.x, 0.5 + (UV.y - 0.5) * (1.0 + Stretch));
 float3 c    = fx.S(suv);
 float  fl   = 1.0 - Flicker * 0.5 * (1.0 + sin(6.2831853 * (FlickerBands * t + frame * FlickerRoll)));
-return c * fl;
+return (c * fl) / PX;

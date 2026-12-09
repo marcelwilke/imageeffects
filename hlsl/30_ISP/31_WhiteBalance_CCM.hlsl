@@ -17,7 +17,16 @@
 // @Output Float3
 // =====================================================================
 
-float3 c  = max(In.rgb, 0.0);
+// Pre-Exposure: PostProcessInput0 ist vor dem Tonemapper "pre-exposed",
+// der Material-Ausgang wird von UE wieder mit PreExposure multipliziert.
+// Wir rechnen intern im pre-exposed Raum (Mittelgrau ~0.18) und geben
+// am Ende durch PX geteilt zurueck. After Tonemapping: PX = 1.
+#if POST_PROCESS_MATERIAL_BEFORE_TONEMAP
+float PX = View.PreExposure;
+#else
+float PX = 1.0;
+#endif
+float3 c  = max((In.rgb * PX), 0.0);
 float3 lw = float3(0.2126, 0.7152, 0.0722);
 
 float3 wb = float3(1.0 + 0.3 * Temperature, 1.0 - 0.2 * Tint, 1.0 - 0.3 * Temperature);
@@ -31,4 +40,4 @@ float3x3 M = float3x3(1.0 - 1.4 * x, 1.0 * x,       0.4 * x,
 c = mul(M, c);
 
 float l = dot(c, lw);
-return max(lerp(l.xxx, c, Saturation), 0.0);
+return (max(lerp(l.xxx, c, Saturation), 0.0)) / PX;

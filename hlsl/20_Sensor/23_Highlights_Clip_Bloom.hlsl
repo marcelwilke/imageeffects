@@ -41,6 +41,16 @@ struct CamFX
 };
 
 CamFX fx;
+// Pre-Exposure: PostProcessInput0 ist vor dem Tonemapper "pre-exposed",
+// der Material-Ausgang wird von UE wieder mit PreExposure multipliziert.
+// Wir rechnen intern im pre-exposed Raum (Mittelgrau ~0.18) und geben
+// am Ende durch PX geteilt zurueck. After Tonemapping: PX = 1.
+#if POST_PROCESS_MATERIAL_BEFORE_TONEMAP
+float PX = View.PreExposure;
+#else
+float PX = 1.0;
+#endif
+
 float  ev    = exp2(Exposure);
 float3 gains = float3(WB_R, 1.0, WB_B);
 float3 raw   = max(fx.S(UV), 0.0) * ev / gains;
@@ -73,4 +83,4 @@ float  l    = dot(o, float3(0.2126, 0.7152, 0.0722));
 o = lerp(o, l.xxx, near * HighlightRecovery);
 
 if (DebugClip > 0.5 && mx >= FullWell) o = float3(1.0, 0.0, 0.0) * FullWell;
-return o;
+return (o) / PX;

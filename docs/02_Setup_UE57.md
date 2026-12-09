@@ -51,6 +51,24 @@ Path Tracer: Post-Process-Materialien wirken auf das path-getracete Bild, auch i
 
 `14` ist die ID von *PostProcessInput0*.
 
+### Pre-Exposure (wichtig, in UE getestet)
+
+Vor dem Tonemapper ist *PostProcessInput0* **pre-exposed**, also schon mit der aktuellen Belichtung multipliziert. Ein roher `SceneTextureLookup` liefert genau diese Werte. Unreal multipliziert aber den Ausgang eines Post-Process-Materials (Before Tonemapping) noch einmal mit `View.PreExposure`, und der SceneTexture-Node liefert die Werte *ohne* Pre-Exposure. Ohne Korrektur würden räumliche Nodes das Bild um die Pre-Exposure aufhellen. In der Praxis waren das ≈ +1 EV, und mit Auto-Exposure schaukelt sich das Bild bis zu Schwarz oder Weiß auf.
+
+Darum steht in jedem Node:
+
+```hlsl
+#if POST_PROCESS_MATERIAL_BEFORE_TONEMAP
+float PX = View.PreExposure;
+#else
+float PX = 1.0;
+#endif
+...
+return (ergebnis) / PX;
+```
+
+und Punkt-Effekte rechnen mit `In.rgb * PX`. Alle Nodes arbeiten damit intern im **pre-exposed Raum**, in dem Mittelgrau unabhängig von der Szenenhelligkeit etwa 0.18 ist. Darauf beziehen sich Schwellen wie `FullWell` oder `FringeThreshold`. Im Slot *Replacing the Tonemapper* ist der Makro nicht gesetzt; `32_ToneCurve` holt die Pre-Exposure dort deshalb immer selbst zurück.
+
 ## Paste-Dateien (`paste/*.t3d.txt`)
 
 Unreal kopiert Material-Nodes als Text (T3D). `tools/make_paste.py` erzeugt aus jeder `.hlsl`-Datei so einen Text mit:
@@ -76,6 +94,7 @@ Grob in Texturzugriffen pro Pixel: Punkt-Effekte 0–1, Optik 12–64, Bayer 25,
 | `undeclared identifier '<Name>'` | Input-Name falsch geschrieben (Groß/Klein!) |
 | Bild verschoben/gestaucht | `UV` nicht an TextureCoordinate 0 oder ScreenPosition → ViewportUV gehängt |
 | alles schwarz | Output Type nicht Float3, oder Ausgang nicht an Emissive |
+| Bild wird mit räumlichen Nodes heller/dunkler als ohne | Pre-Exposure-Block fehlt (eigener Node) → siehe Abschnitt „Pre-Exposure“ |
 | Effekt zu schwach/stark nur bei Path Tracing | Belichtung: Before-Tonemapping-Werte hängen von der Exposure ab → `FullWell`, `HalationThreshold`, Rauschwerte anpassen |
 | Rauschen steht still | `Time` verbunden? Im Editor *Realtime* an? `Animate`=1? |
 | JPEG-Blöcke verschwimmen | Node sitzt *Before Tonemapping* hinter TSR → *After Tonemapping* nutzen; Screen Percentage 100 % |

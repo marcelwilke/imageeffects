@@ -1,0 +1,715 @@
+{
+ "chains": {
+  "Chain_21_22_31": [
+   "21_Bayer_Demosaic",
+   "22_SensorNoise",
+   "31_WhiteBalance_CCM"
+  ]
+ },
+ "shots": [
+  {
+   "id": "00_Reference",
+   "title": "Referenz (ohne Effekt)",
+   "effects": []
+  },
+  {
+   "id": "11_LensDistortion",
+   "title": "Einzeln: Lens Distortion",
+   "effects": [
+    {
+     "m": "11_LensDistortion",
+     "p": {}
+    }
+   ]
+  },
+  {
+   "id": "12_LateralCA",
+   "title": "Einzeln: Laterale CA (spektral)",
+   "effects": [
+    {
+     "m": "12_LateralCA_Spectral",
+     "p": {}
+    }
+   ]
+  },
+  {
+   "id": "12b_LateralCA_strong",
+   "title": "Einzeln: Laterale CA – stark",
+   "effects": [
+    {
+     "m": "12_LateralCA_Spectral",
+     "p": {
+      "CA_Pixels": 8,
+      "Wobble": 2,
+      "PrismX": 1.5
+     }
+    }
+   ]
+  },
+  {
+   "id": "13_LongitudinalCA",
+   "title": "Einzeln: Axiale CA + Purple Fringe",
+   "effects": [
+    {
+     "m": "13_LongitudinalCA_PurpleFringe",
+     "p": {}
+    }
+   ]
+  },
+  {
+   "id": "14_LensSoftness",
+   "title": "Einzeln: Randunschärfe + Astigmatismus",
+   "effects": [
+    {
+     "m": "14_LensSoftness_Astigmatism",
+     "p": {}
+    }
+   ]
+  },
+  {
+   "id": "15_Vignette",
+   "title": "Einzeln: Vignette + Color Shading",
+   "effects": [
+    {
+     "m": "15_Vignette_ColorShading",
+     "p": {}
+    }
+   ]
+  },
+  {
+   "id": "16_Glare",
+   "title": "Einzeln: Veiling Glare + Halation",
+   "effects": [
+    {
+     "m": "16_VeilingGlare_Halation",
+     "p": {}
+    }
+   ]
+  },
+  {
+   "id": "21_Bayer",
+   "title": "Einzeln: Bayer + Demosaic (bilinear)",
+   "effects": [
+    {
+     "m": "21_Bayer_Demosaic",
+     "p": {}
+    }
+   ]
+  },
+  {
+   "id": "21b_Bayer_noise",
+   "title": "Einzeln: Bayer + Demosaic mit Raw-Rauschen",
+   "effects": [
+    {
+     "m": "21_Bayer_Demosaic",
+     "p": {
+      "NoiseShot": 0.03,
+      "NoiseRead": 0.01
+     }
+    }
+   ]
+  },
+  {
+   "id": "22_SensorNoise",
+   "title": "Einzeln: Sensor-Rauschen",
+   "effects": [
+    {
+     "m": "22_SensorNoise",
+     "p": {}
+    }
+   ]
+  },
+  {
+   "id": "22b_SensorNoise_gain",
+   "title": "Einzeln: Sensor-Rauschen, Gain 6",
+   "effects": [
+    {
+     "m": "22_SensorNoise",
+     "p": {
+      "Gain": 6
+     }
+    }
+   ]
+  },
+  {
+   "id": "23_Highlights",
+   "title": "Einzeln: Highlight-Clip + Bloom",
+   "effects": [
+    {
+     "m": "23_Highlights_Clip_Bloom",
+     "p": {}
+    }
+   ]
+  },
+  {
+   "id": "23b_Highlights_overexp",
+   "title": "Einzeln: Highlight-Clip, +2 EV überbelichtet",
+   "effects": [
+    {
+     "m": "23_Highlights_Clip_Bloom",
+     "p": {
+      "Exposure": 2,
+      "HighlightRecovery": 0
+     }
+    }
+   ]
+  },
+  {
+   "id": "24_RollingShutter",
+   "title": "Einzeln: Rolling Shutter + Flicker",
+   "effects": [
+    {
+     "m": "24_RollingShutter_Flicker",
+     "p": {
+      "Skew": 60,
+      "Jello": 4,
+      "Flicker": 0.3
+     }
+    }
+   ]
+  },
+  {
+   "id": "25_Resample",
+   "title": "Einzeln: Sensor-Auflösung 640 px, bilinear",
+   "effects": [
+    {
+     "m": "25_Resample_SensorResolution",
+     "p": {
+      "SensorWidth": 640
+     }
+    }
+   ]
+  },
+  {
+   "id": "25b_Resample_nearest",
+   "title": "Einzeln: Sensor-Auflösung 640 px, nearest",
+   "effects": [
+    {
+     "m": "25_Resample_SensorResolution",
+     "p": {
+      "SensorWidth": 640,
+      "Upscale": 0
+     }
+    }
+   ]
+  },
+  {
+   "id": "31_WB_CCM",
+   "title": "Einzeln: Weißabgleich + CCM",
+   "effects": [
+    {
+     "m": "31_WhiteBalance_CCM",
+     "p": {}
+    }
+   ]
+  },
+  {
+   "id": "31b_WB_CCM_warm",
+   "title": "Einzeln: Weißabgleich-Fehler warm/magenta",
+   "effects": [
+    {
+     "m": "31_WhiteBalance_CCM",
+     "p": {
+      "Temperature": 0.5,
+      "Tint": 0.3
+     }
+    }
+   ]
+  },
+  {
+   "id": "32_ToneCurve",
+   "title": "Einzeln: Kamera-Tonkurve (ersetzt Tonemapper)",
+   "effects": [
+    {
+     "m": "32_ToneCurve_Gamma",
+     "p": {}
+    }
+   ]
+  },
+  {
+   "id": "33_Denoise",
+   "title": "Einzeln: ISP-Denoise",
+   "effects": [
+    {
+     "m": "33_Denoise_Smear",
+     "p": {}
+    }
+   ]
+  },
+  {
+   "id": "34_Sharpen",
+   "title": "Einzeln: Nachschärfen",
+   "effects": [
+    {
+     "m": "34_Sharpen_Halo",
+     "p": {}
+    }
+   ]
+  },
+  {
+   "id": "34b_Sharpen_strong",
+   "title": "Einzeln: Nachschärfen stark, RGB",
+   "effects": [
+    {
+     "m": "34_Sharpen_Halo",
+     "p": {
+      "Amount": 3,
+      "LumaOnly": 0
+     }
+    }
+   ]
+  },
+  {
+   "id": "41_JPEG",
+   "title": "Einzeln: JPEG Q40, 4:2:0",
+   "effects": [
+    {
+     "m": "41_JPEG_DCT",
+     "p": {}
+    }
+   ]
+  },
+  {
+   "id": "41b_JPEG_q10",
+   "title": "Einzeln: JPEG Q10, 4:2:0",
+   "effects": [
+    {
+     "m": "41_JPEG_DCT",
+     "p": {
+      "Quality": 10,
+      "ChromaQuality": 10
+     }
+    }
+   ]
+  },
+  {
+   "id": "42_Chroma",
+   "title": "Einzeln: Chroma-Subsampling 4:2:0",
+   "effects": [
+    {
+     "m": "42_ChromaSubsampling_Bleed",
+     "p": {}
+    }
+   ]
+  },
+  {
+   "id": "42b_Chroma_411",
+   "title": "Einzeln: Chroma 4:1:1 blockig + Versatz",
+   "effects": [
+    {
+     "m": "42_ChromaSubsampling_Bleed",
+     "p": {
+      "FactorX": 4,
+      "FactorY": 1,
+      "Smooth": 0,
+      "ChromaShiftX": 3
+     }
+    }
+   ]
+  },
+  {
+   "id": "43_Quantize",
+   "title": "Einzeln: Bittiefe 5 bit",
+   "effects": [
+    {
+     "m": "43_Quantize_Banding_Range",
+     "p": {
+      "Bits": 5
+     }
+    }
+   ]
+  },
+  {
+   "id": "43b_Range",
+   "title": "Einzeln: Range-Fehler (ausgewaschen)",
+   "effects": [
+    {
+     "m": "43_Quantize_Banding_Range",
+     "p": {
+      "RangeMismatch": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "51_Grade",
+   "title": "Einzeln: Color Grading",
+   "effects": [
+    {
+     "m": "51_ColorGrade",
+     "p": {
+      "Saturation": 0.8,
+      "SplitAmount": 0.6,
+      "Fade": 0.4,
+      "ShadowTint": [
+       0.4,
+       0.5,
+       0.62
+      ],
+      "HighlightTint": [
+       0.62,
+       0.52,
+       0.4
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "90_Uber",
+   "title": "Einzeln: Uber-Node (Repo-Defaults)",
+   "effects": [
+    {
+     "m": "CamFX_Uber_CameraSim",
+     "p": {}
+    }
+   ]
+  },
+  {
+   "id": "C1_LensStack",
+   "title": "Kombi: komplette Optik (11+12+15+13+14+16)",
+   "effects": [
+    {
+     "m": "11_LensDistortion",
+     "p": {}
+    },
+    {
+     "m": "12_LateralCA_Spectral",
+     "p": {}
+    },
+    {
+     "m": "15_Vignette_ColorShading",
+     "p": {}
+    },
+    {
+     "m": "13_LongitudinalCA_PurpleFringe",
+     "p": {}
+    },
+    {
+     "m": "14_LensSoftness_Astigmatism",
+     "p": {}
+    },
+    {
+     "m": "16_VeilingGlare_Halation",
+     "p": {}
+    }
+   ]
+  },
+  {
+   "id": "C2_SensorStack",
+   "title": "Kombi: Sensor (23 + Chain 21→22→31)",
+   "effects": [
+    {
+     "m": "23_Highlights_Clip_Bloom",
+     "p": {}
+    },
+    {
+     "m": "Chain_21_22_31",
+     "p": {}
+    }
+   ]
+  },
+  {
+   "id": "C3_ISP_Encoding",
+   "title": "Kombi: ISP + Kodierung (33+34+41+43)",
+   "effects": [
+    {
+     "m": "33_Denoise_Smear",
+     "p": {}
+    },
+    {
+     "m": "34_Sharpen_Halo",
+     "p": {}
+    },
+    {
+     "m": "41_JPEG_DCT",
+     "p": {}
+    },
+    {
+     "m": "43_Quantize_Banding_Range",
+     "p": {}
+    }
+   ]
+  },
+  {
+   "id": "C4_PiCamV2",
+   "title": "Rezept: Raspberry Pi Camera v2 (IMX219)",
+   "effects": [
+    {
+     "m": "CamFX_Uber_CameraSim",
+     "p": {
+      "Distortion": 0.02,
+      "CA_Pixels": 1.5,
+      "CA_Secondary": 0.6,
+      "CA_Prism": 0.4,
+      "CA_Wobble": 0.6,
+      "LoCA_R": 0.5,
+      "LoCA_B": 1.2,
+      "Soft_Center": 0.4,
+      "Soft_Edge": 1.6,
+      "Vignette": 0.35,
+      "ColorShading": 0.15,
+      "Demosaic": 1,
+      "Gain": 1.5,
+      "Noise_Shot": 0.015,
+      "Noise_Read": 0.004,
+      "Saturation": 0.8,
+      "Contrast": 1.15,
+      "BlackLift": 0.02
+     }
+    },
+    {
+     "m": "33_Denoise_Smear",
+     "p": {
+      "LumaDenoise": 0.35,
+      "ChromaDenoise": 0.85,
+      "Radius": 3
+     }
+    },
+    {
+     "m": "34_Sharpen_Halo",
+     "p": {
+      "Amount": 1.2,
+      "LumaOnly": 0.4
+     }
+    },
+    {
+     "m": "41_JPEG_DCT",
+     "p": {
+      "Quality": 55,
+      "ChromaQuality": 55
+     }
+    }
+   ]
+  },
+  {
+   "id": "C5_PiHQ_cheapLens",
+   "title": "Rezept: Pi HQ (IMX477) + billiges 6-mm-Objektiv",
+   "effects": [
+    {
+     "m": "CamFX_Uber_CameraSim",
+     "p": {
+      "Distortion": 0.02,
+      "CA_Pixels": 3.0,
+      "CA_Secondary": 1.0,
+      "CA_Prism": 0.8,
+      "CA_Wobble": 0.6,
+      "LoCA_R": 0.5,
+      "LoCA_B": 2.0,
+      "Soft_Center": 0.4,
+      "Soft_Edge": 3.0,
+      "Vignette": 0.35,
+      "ColorShading": 0.4,
+      "Demosaic": 1,
+      "Gain": 1.5,
+      "Noise_Shot": 0.015,
+      "Noise_Read": 0.004,
+      "Saturation": 0.8,
+      "Contrast": 1.15,
+      "BlackLift": 0.02,
+      "Astigmatism": 0.5,
+      "ShadeTint": [
+       1.1,
+       0.88,
+       1.06
+      ],
+      "Glare": 0.04
+     }
+    },
+    {
+     "m": "33_Denoise_Smear",
+     "p": {
+      "LumaDenoise": 0.35,
+      "ChromaDenoise": 0.85,
+      "Radius": 3
+     }
+    },
+    {
+     "m": "34_Sharpen_Halo",
+     "p": {
+      "Amount": 1.2,
+      "LumaOnly": 0.4
+     }
+    },
+    {
+     "m": "41_JPEG_DCT",
+     "p": {
+      "Quality": 55,
+      "ChromaQuality": 55
+     }
+    }
+   ]
+  },
+  {
+   "id": "C6_PiCamV1",
+   "title": "Rezept: Pi Camera v1 (OV5647) / billiges M12",
+   "effects": [
+    {
+     "m": "CamFX_Uber_CameraSim",
+     "p": {
+      "Distortion": 0.02,
+      "CA_Pixels": 2.5,
+      "CA_Secondary": 0.6,
+      "CA_Prism": 0.4,
+      "CA_Wobble": 1.2,
+      "LoCA_R": 0.5,
+      "LoCA_B": 1.2,
+      "Soft_Center": 0.8,
+      "Soft_Edge": 2.5,
+      "Vignette": 0.5,
+      "ColorShading": 0.35,
+      "Demosaic": 1,
+      "Gain": 1.5,
+      "Noise_Shot": 0.025,
+      "Noise_Read": 0.004,
+      "Saturation": 0.7,
+      "Contrast": 1.25,
+      "BlackLift": 0.04,
+      "Noise_Row": 0.004
+     }
+    },
+    {
+     "m": "33_Denoise_Smear",
+     "p": {
+      "LumaDenoise": 0.35,
+      "ChromaDenoise": 0.85,
+      "Radius": 3
+     }
+    },
+    {
+     "m": "34_Sharpen_Halo",
+     "p": {
+      "Amount": 1.2,
+      "LumaOnly": 0.4
+     }
+    },
+    {
+     "m": "41_JPEG_DCT",
+     "p": {
+      "Quality": 35,
+      "ChromaQuality": 35
+     }
+    }
+   ]
+  },
+  {
+   "id": "C7_HighFPS",
+   "title": "Rezept: hohe Bildrate 120 fps (kurz belichtet, hoher Gain)",
+   "effects": [
+    {
+     "m": "25_Resample_SensorResolution",
+     "p": {
+      "SensorWidth": 1280
+     }
+    },
+    {
+     "m": "CamFX_Uber_CameraSim",
+     "p": {
+      "Distortion": 0.02,
+      "CA_Pixels": 1.5,
+      "CA_Secondary": 0.6,
+      "CA_Prism": 0.4,
+      "CA_Wobble": 0.6,
+      "LoCA_R": 0.5,
+      "LoCA_B": 1.2,
+      "Soft_Center": 0.4,
+      "Soft_Edge": 1.6,
+      "Vignette": 0.35,
+      "ColorShading": 0.15,
+      "Demosaic": 1,
+      "Gain": 6,
+      "Noise_Shot": 0.02,
+      "Noise_Read": 0.006,
+      "Saturation": 0.8,
+      "Contrast": 1.15,
+      "BlackLift": 0.02,
+      "Noise_Row": 0.004,
+      "HotPixels": 0.0003,
+      "RS_Skew": 40,
+      "Flicker": 0.15,
+      "FPS": 120
+     }
+    },
+    {
+     "m": "33_Denoise_Smear",
+     "p": {
+      "LumaDenoise": 0.6,
+      "ChromaDenoise": 1.0
+     }
+    },
+    {
+     "m": "34_Sharpen_Halo",
+     "p": {}
+    },
+    {
+     "m": "41_JPEG_DCT",
+     "p": {
+      "Quality": 30,
+      "ChromaQuality": 30,
+      "QualityJitter": 15,
+      "JitterAnimate": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "C8_ModularStack",
+   "title": "Rezept B: modularer Gesamtstapel (Defaults)",
+   "effects": [
+    {
+     "m": "11_LensDistortion",
+     "p": {}
+    },
+    {
+     "m": "12_LateralCA_Spectral",
+     "p": {}
+    },
+    {
+     "m": "15_Vignette_ColorShading",
+     "p": {}
+    },
+    {
+     "m": "13_LongitudinalCA_PurpleFringe",
+     "p": {}
+    },
+    {
+     "m": "14_LensSoftness_Astigmatism",
+     "p": {}
+    },
+    {
+     "m": "23_Highlights_Clip_Bloom",
+     "p": {}
+    },
+    {
+     "m": "Chain_21_22_31",
+     "p": {}
+    },
+    {
+     "m": "32_ToneCurve_Gamma",
+     "p": {}
+    },
+    {
+     "m": "33_Denoise_Smear",
+     "p": {}
+    },
+    {
+     "m": "34_Sharpen_Halo",
+     "p": {}
+    },
+    {
+     "m": "41_JPEG_DCT",
+     "p": {}
+    },
+    {
+     "m": "43_Quantize_Banding_Range",
+     "p": {}
+    },
+    {
+     "m": "51_ColorGrade",
+     "p": {}
+    }
+   ]
+  }
+ ],
+ "exposure_ev100": -2.0
+}

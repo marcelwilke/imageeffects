@@ -1,5 +1,9 @@
 # Rezepte: Startwerte für typische Kameras
 
+> **Bilder zu allen Rezepten:** [`examples/`](../examples/README.md) (C4–C8).
+>
+> **Belichtung:** Die Schwellen (`FullWell`, `HalationThreshold` …) beziehen sich auf den pre-exposed Raum (Mittelgrau ≈ 0.18). Sehr helle, gesättigte Flächen, z. B. ein orangefarbener Lack in der Sonne oder der Himmel, clippen bei `FullWell = 1` im RAW vor dem Weißabgleich und werden blass bzw. rosa. Das ist der typische Billigsensor-Look (siehe `examples/23b`, `90_Uber`). Wer ihn schwächer will: `FullWell` auf 2–4 oder `Exposure` auf −0.5 bis −1. `32_ToneCurve` allein wirkt bei `Exposure = 0` dunkler als UEs Filmic-Tonemapper; +0.5 bis +1 EV gleicht das an.
+
 Alle Werte sind **Ausgangspunkte nach Augenmaß** für ein 1920×1080-Ausgabebild mit Manual Exposure (Mittelgrau ≈ 0.18 vor dem Tonemapper). Für 4K die Pixel-Werte (CA, Blur, Radien) etwa verdoppeln.
 
 ## A) Kompakt: Uber-Node + 3 Nachbearbeitungen

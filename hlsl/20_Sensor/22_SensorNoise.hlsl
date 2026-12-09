@@ -66,10 +66,20 @@ struct CamFX
 };
 
 CamFX fx;
+// Pre-Exposure: PostProcessInput0 ist vor dem Tonemapper "pre-exposed",
+// der Material-Ausgang wird von UE wieder mit PreExposure multipliziert.
+// Wir rechnen intern im pre-exposed Raum (Mittelgrau ~0.18) und geben
+// am Ende durch PX geteilt zurueck. After Tonemapping: PX = 1.
+#if POST_PROCESS_MATERIAL_BEFORE_TONEMAP
+float PX = View.PreExposure;
+#else
+float PX = 1.0;
+#endif
+
 int2  ip    = int2(floor(UV * ViewSize));
 int   frame = (Animate > 0.5) ? (int)floor(TimeSec * FPS) : 0;
 int   tz    = 1000 + frame * 64;            // Saat fuer zeitliches Rauschen
-float3 c    = max(In.rgb, 0.0);
+float3 c    = max((In.rgb * PX), 0.0);
 
 // feste Muster (bildunabhaengig)
 float3 prnu = fx.N3(ip, 1);
@@ -99,4 +109,4 @@ if (hr < HotPixels)
     float3 hc = pick < 0.25 ? float3(1, 0, 0) : (pick < 0.75 ? float3(0, 1, 0) : float3(0, 0, 1));
     o += hc * HotStrength * (0.5 + fx.R(int3(ip, 14)));
 }
-return max(o, 0.0);   // Schwarzwert-Clipping
+return (max(o, 0.0)) / PX;   // Schwarzwert-Clipping

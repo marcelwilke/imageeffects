@@ -18,6 +18,16 @@ Szene (linear HDR)
 
 Daneben gibt es `90_Uber`: die komplette Kamera (Optik + Sensor + Farb-ISP) in **einem** Node mit 45 Reglern.
 
+## Beispiele
+
+![Übersicht aller Effekte](examples/overview.jpg)
+
+39 beschriftete Beispielbilder (alle Einzeleffekte, Varianten, Kombinationen und Kamera-Rezepte mit sämtlichen Parameterwerten und 233-%-Lupen) findest du in [`examples/`](examples/README.md). Erzeugt mit [`tools/unreal_showcase`](tools/unreal_showcase/README.md).
+
+| Referenz | Pi Camera v2 (Rezept) |
+|---|---|
+| ![](examples/00_Reference.jpg) | ![](examples/C4_PiCamV2.jpg) |
+
 ## Schnellstart (5 Minuten)
 
 1. **Material anlegen**: *Material Domain* = `Post Process`, *Blendable Location* siehe Tabelle unten.
@@ -89,11 +99,13 @@ hlsl/      Custom-Node-Code (die eigentliche Bibliothek)
 paste/     generierte Strg+V-Dateien für den Material-Editor + INPUTS.md
 docs/      01_Recherche (Physik der Artefakte), 02_Setup_UE57, 03_Rezepte
 tools/     make_paste.py: erzeugt paste/ neu, wenn du hlsl/ änderst
+           unreal_showcase/: Skripte, mit denen examples/ entstanden ist
+examples/  beschriftete Beispielbilder + overview.jpg
 ```
 
 Nach Änderungen an einer `.hlsl`-Datei: `python tools/make_paste.py`.
 
 ## Wichtig
 
-- Der Code ist **nicht** in Unreal kompiliert worden. Er ist sorgfältig geschrieben und per Lint geprüft, aber erwarte beim ersten Einbau eventuell einen kleinen Compile-Fix. Typische Fehler und Lösungen stehen in [`docs/02_Setup_UE57.md`](docs/02_Setup_UE57.md#fehlerbehebung).
+- Alle 21 Nodes sind in **UE 5.8.4** (DX12/SM6) kompiliert und gerendert, siehe `examples/`. Sie verwenden nur Engine-Funktionen, die auch in 5.7 vorhanden sind (`SceneTextureLookup`, `ViewportUVToSceneTextureUV`, `View.PreExposure`). In 5.7 selbst ist die Bibliothek aber nicht getestet. Typische Fehler und Lösungen stehen in [`docs/02_Setup_UE57.md`](docs/02_Setup_UE57.md#fehlerbehebung).
 - Alle Werte sind **Startwerte nach Augenmaß**, keine Messdaten einer bestimmten Kamera. Zum Abgleich mit echten Referenzbildern siehe [`docs/01_Recherche.md`](docs/01_Recherche.md#referenzbilder-lesen).

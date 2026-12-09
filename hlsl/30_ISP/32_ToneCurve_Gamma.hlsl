@@ -20,7 +20,18 @@
 // @Output Float3
 // =====================================================================
 
-float3 x = max(In.rgb, 0.0) * exp2(Exposure);
+// Pre-Exposure: PostProcessInput0 ist vor dem Tonemapper "pre-exposed",
+// der Material-Ausgang wird von UE wieder mit PreExposure multipliziert.
+// Wir rechnen intern im pre-exposed Raum (Mittelgrau ~0.18) und geben
+// am Ende durch PX geteilt zurueck. After Tonemapping: PX = 1.
+#if POST_PROCESS_MATERIAL_BEFORE_TONEMAP
+float PX = View.PreExposure;
+#else
+float PX = 1.0;
+#endif
+// Der SceneTexture-Node liefert PostProcessInput0 auch im Slot
+// "Replacing the Tonemapper" ohne Pre-Exposure -> hier immer zurueckholen.
+float3 x = max(In.rgb * View.PreExposure, 0.0) * exp2(Exposure);
 
 // Highlight-Rolloff (erweitertes Reinhard mit Weisspunkt W)
 float  W  = lerp(16.0, 1.2, Shoulder);
@@ -43,4 +54,4 @@ if (OutputLinear > 0.5)
     float3 dhi = pow((enc + 0.055) / 1.055, 2.4);
     enc = lerp(dlo, dhi, step(0.04045, enc));
 }
-return enc;
+return (enc) / PX;
