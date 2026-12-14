@@ -1,0 +1,330 @@
+{
+  "slots": [
+    {
+      "effect": "11_LensDistortion",
+      "key": "Distortion",
+      "probability": 0.7,
+      "params": {
+        "K1": [
+          -0.02,
+          0.08
+        ],
+        "P1": [
+          -0.005,
+          0.005
+        ],
+        "P2": [
+          -0.005,
+          0.005
+        ],
+        "Zoom": 1.05
+      }
+    },
+    {
+      "effect": "12_LateralCA_Spectral",
+      "key": "LateralCA",
+      "probability": 0.9,
+      "params": {
+        "CA_Pixels": [
+          0.5,
+          4
+        ],
+        "Secondary": [
+          0,
+          1.2
+        ],
+        "PrismX": [
+          -1,
+          1
+        ],
+        "PrismY": [
+          -1,
+          1
+        ],
+        "Wobble": [
+          0,
+          1.5
+        ]
+      }
+    },
+    {
+      "effect": "15_Vignette_ColorShading",
+      "key": "Vignette",
+      "probability": 0.9,
+      "params": {
+        "Vignette": [
+          0.1,
+          0.6
+        ],
+        "ShadeAmount": [
+          0,
+          0.5
+        ],
+        "ShadeTint": [
+          [
+            1.0,
+            0.85,
+            0.95
+          ],
+          [
+            1.12,
+            1.0,
+            1.1
+          ]
+        ],
+        "Blotch": [
+          0,
+          0.06
+        ],
+        "Seed": [
+          0,
+          100
+        ]
+      }
+    },
+    {
+      "effect": "13_LongitudinalCA_PurpleFringe",
+      "key": "AxialCA",
+      "probability": 0.6,
+      "params": {
+        "BlurR": [
+          0.2,
+          1.2
+        ],
+        "BlurB": [
+          0.6,
+          2.5
+        ],
+        "FringeAmount": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "effect": "14_LensSoftness_Astigmatism",
+      "key": "Softness",
+      "probability": 0.8,
+      "params": {
+        "BlurCenter": [
+          0.2,
+          0.8
+        ],
+        "BlurEdge": [
+          0.5,
+          3
+        ],
+        "Astigmatism": [
+          -0.5,
+          0.5
+        ]
+      }
+    },
+    {
+      "effect": "16_VeilingGlare_Halation",
+      "key": "Glare",
+      "probability": 0.4,
+      "params": {
+        "Glare": [
+          0,
+          0.06
+        ],
+        "Halation": [
+          0,
+          0.3
+        ]
+      }
+    },
+    {
+      "effect": "23_Highlights_Clip_Bloom",
+      "key": "Highlights",
+      "probability": 0.7,
+      "params": {
+        "FullWell": [
+          1.5,
+          4
+        ],
+        "HighlightRecovery": [
+          0.3,
+          0.9
+        ],
+        "Bloom": [
+          0,
+          0.5
+        ]
+      }
+    },
+    {
+      "effect": "21_Bayer_Demosaic",
+      "key": "Bayer",
+      "probability": 0.8,
+      "params": {
+        "Demosaic": [
+          0,
+          1
+        ],
+        "Crosstalk": [
+          0,
+          0.08
+        ],
+        "NoiseShot": [
+          0,
+          0.02
+        ],
+        "NoiseRead": [
+          0,
+          0.006
+        ]
+      }
+    },
+    {
+      "effect": "22_SensorNoise",
+      "key": "Noise",
+      "probability": 0.8,
+      "params": {
+        "Gain": [
+          1,
+          6
+        ],
+        "Shot": [
+          0.005,
+          0.02
+        ],
+        "Read": [
+          0.001,
+          0.005
+        ],
+        "RowTemporal": [
+          0,
+          0.004
+        ],
+        "HotPixels": [
+          0,
+          0.0003
+        ],
+        "ChromaNoise": [
+          0.3,
+          0.8
+        ]
+      }
+    },
+    {
+      "effect": "24_RollingShutter_Flicker",
+      "key": "RollingShutter",
+      "probability": 0.2,
+      "params": {
+        "Skew": [
+          -40,
+          40
+        ],
+        "Jello": [
+          0,
+          2
+        ],
+        "Flicker": [
+          0,
+          0.2
+        ]
+      }
+    },
+    {
+      "effect": "31_WhiteBalance_CCM",
+      "key": "WhiteBalance",
+      "probability": 0.9,
+      "params": {
+        "Temperature": [
+          -0.3,
+          0.3
+        ],
+        "Tint": [
+          -0.2,
+          0.2
+        ],
+        "Crosstalk": [
+          0,
+          0.15
+        ],
+        "Saturation": [
+          0.7,
+          1.0
+        ]
+      }
+    },
+    {
+      "effect": "33_Denoise_Smear",
+      "key": "Denoise",
+      "probability": 0.7,
+      "params": {
+        "LumaDenoise": [
+          0,
+          0.5
+        ],
+        "ChromaDenoise": [
+          0.3,
+          1
+        ]
+      }
+    },
+    {
+      "effect": "34_Sharpen_Halo",
+      "key": "Sharpen",
+      "probability": 0.7,
+      "params": {
+        "Amount": [
+          0.3,
+          2
+        ],
+        "LumaOnly": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "effect": "42_ChromaSubsampling_Bleed",
+      "key": "Chroma",
+      "probability": 0.3,
+      "params": {
+        "Smooth": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "effect": "41_JPEG_DCT",
+      "key": "JPEG",
+      "probability": 0.8,
+      "params": {
+        "Quality": [
+          25,
+          85
+        ],
+        "ChromaQuality": [
+          20,
+          80
+        ],
+        "Subsampling": 1
+      }
+    },
+    {
+      "effect": "43_Quantize_Banding_Range",
+      "key": "Quantize",
+      "probability": 0.3,
+      "params": {
+        "Bits": [
+          6,
+          8
+        ],
+        "Dither": [
+          0,
+          1
+        ],
+        "RangeMismatch": [
+          -0.3,
+          0.3
+        ]
+      }
+    }
+  ]
+}

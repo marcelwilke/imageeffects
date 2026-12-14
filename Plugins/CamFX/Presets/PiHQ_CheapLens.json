@@ -1,0 +1,132 @@
+{
+  "slots": [
+    {
+      "effect": "CamFX_Uber_CameraSim",
+      "key": "Camera",
+      "params": {
+        "Distortion": [
+          0.03,
+          0.08
+        ],
+        "CA_Pixels": [
+          2.0,
+          4.0
+        ],
+        "CA_Secondary": [
+          0.7,
+          1.3
+        ],
+        "CA_Prism": [
+          0.5,
+          1.2
+        ],
+        "CA_PrismAngle": [
+          -180,
+          180
+        ],
+        "CA_Wobble": [
+          0.5,
+          1.2
+        ],
+        "LoCA_R": [
+          0.4,
+          0.8
+        ],
+        "LoCA_B": [
+          1.5,
+          2.5
+        ],
+        "Soft_Edge": [
+          2.5,
+          3.5
+        ],
+        "Astigmatism": [
+          0.3,
+          0.6
+        ],
+        "Vignette": [
+          0.3,
+          0.5
+        ],
+        "ColorShading": [
+          0.3,
+          0.5
+        ],
+        "ShadeTint": [
+          [
+            1.06,
+            0.86,
+            1.02
+          ],
+          [
+            1.12,
+            0.92,
+            1.08
+          ]
+        ],
+        "Glare": [
+          0.02,
+          0.06
+        ],
+        "Gain": [
+          1.0,
+          2.0
+        ],
+        "Saturation": [
+          0.75,
+          0.9
+        ],
+        "FullWell": [
+          1.5,
+          3.0
+        ]
+      }
+    },
+    {
+      "effect": "33_Denoise_Smear",
+      "key": "Denoise",
+      "params": {
+        "LumaDenoise": [
+          0.2,
+          0.5
+        ],
+        "ChromaDenoise": [
+          0.7,
+          1.0
+        ],
+        "Radius": [
+          2,
+          4
+        ]
+      }
+    },
+    {
+      "effect": "34_Sharpen_Halo",
+      "key": "Sharpen",
+      "params": {
+        "Amount": [
+          0.8,
+          1.6
+        ],
+        "LumaOnly": [
+          0.2,
+          0.7
+        ]
+      }
+    },
+    {
+      "effect": "41_JPEG_DCT",
+      "key": "JPEG",
+      "params": {
+        "Quality": [
+          50,
+          75
+        ],
+        "ChromaQuality": [
+          50,
+          75
+        ]
+      }
+    }
+  ]
+}

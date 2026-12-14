@@ -1,0 +1,108 @@
+{
+  "slots": [
+    {
+      "effect": "CamFX_Uber_CameraSim",
+      "key": "Camera",
+      "params": {
+        "CA_Pixels": [
+          2.0,
+          3.0
+        ],
+        "CA_Wobble": [
+          0.9,
+          1.5
+        ],
+        "CA_PrismAngle": [
+          -180,
+          180
+        ],
+        "Soft_Center": [
+          0.6,
+          1.0
+        ],
+        "Soft_Edge": [
+          2.0,
+          3.0
+        ],
+        "Vignette": [
+          0.4,
+          0.6
+        ],
+        "ColorShading": [
+          0.25,
+          0.45
+        ],
+        "Noise_Shot": [
+          0.02,
+          0.03
+        ],
+        "Noise_Row": [
+          0.003,
+          0.005
+        ],
+        "Saturation": [
+          0.6,
+          0.8
+        ],
+        "Contrast": [
+          1.15,
+          1.35
+        ],
+        "BlackLift": [
+          0.03,
+          0.06
+        ],
+        "FullWell": [
+          1.2,
+          2.5
+        ]
+      }
+    },
+    {
+      "effect": "33_Denoise_Smear",
+      "key": "Denoise",
+      "params": {
+        "LumaDenoise": [
+          0.2,
+          0.5
+        ],
+        "ChromaDenoise": [
+          0.7,
+          1.0
+        ],
+        "Radius": [
+          2,
+          4
+        ]
+      }
+    },
+    {
+      "effect": "34_Sharpen_Halo",
+      "key": "Sharpen",
+      "params": {
+        "Amount": [
+          0.8,
+          1.6
+        ],
+        "LumaOnly": [
+          0.2,
+          0.7
+        ]
+      }
+    },
+    {
+      "effect": "41_JPEG_DCT",
+      "key": "JPEG",
+      "params": {
+        "Quality": [
+          30,
+          50
+        ],
+        "ChromaQuality": [
+          30,
+          50
+        ]
+      }
+    }
+  ]
+}

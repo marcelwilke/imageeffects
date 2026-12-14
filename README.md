@@ -28,6 +28,10 @@ Daneben gibt es `90_Uber`: die komplette Kamera (Optik + Sensor + Farb-ISP) in *
 |---|---|
 | ![](examples/00_Reference.jpg) | ![](examples/C4_PiCamV2.jpg) |
 
+## Plugin: Seed-gesteuerter Effekt-Stack
+
+Für komfortables Testen und automatisiertes Rendern gibt es [`Plugins/CamFX`](Plugins/CamFX/README.md): einen **CamFX Stack**-Actor mit Effekt-Slots, Wertebereichen und Wahrscheinlichkeiten pro Effekt. Ein von außen übergebener Seed (anderes Plugin, Blueprint, Konsole) wählt daraus reproduzierbar einen kompletten Stack. Im Editor gibt es Debug-Seeds zur Vorschau. Die Materialien erzeugt das Plugin per Menüpunkt selbst aus `hlsl/`, also ohne manuelles Anlegen von Material Instances. MIT-Lizenz, keine Fremdabhängigkeiten.
+
 ## Schnellstart (5 Minuten)
 
 1. **Material anlegen**: *Material Domain* = `Post Process`, *Blendable Location* siehe Tabelle unten.
@@ -98,12 +102,15 @@ Kürzer geht es mit dem **Uber-Node** (*Replacing the Tonemapper*) plus Denoise 
 hlsl/      Custom-Node-Code (die eigentliche Bibliothek)
 paste/     generierte Strg+V-Dateien für den Material-Editor + INPUTS.md
 docs/      01_Recherche (Physik der Artefakte), 02_Setup_UE57, 03_Rezepte
-tools/     make_paste.py: erzeugt paste/ neu, wenn du hlsl/ änderst
+Plugins/   CamFX-Plugin (Stack-Actor, Seed-API, Material-/Preset-Builder)
+tools/     make_paste.py: erzeugt paste/ neu und synchronisiert Plugins/CamFX/HLSL, wenn du hlsl/ änderst
            unreal_showcase/: Skripte, mit denen examples/ entstanden ist
 examples/  beschriftete Beispielbilder + overview.jpg
 ```
 
-Nach Änderungen an einer `.hlsl`-Datei: `python tools/make_paste.py`.
+Nach Änderungen an einer `.hlsl`-Datei: `python tools/make_paste.py`, im Editor danach **Tools → CamFX → Build** erneut ausführen.
+
+Lizenz: [MIT](LICENSE).
 
 ## Wichtig
 

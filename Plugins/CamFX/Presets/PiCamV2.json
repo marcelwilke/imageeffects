@@ -1,0 +1,140 @@
+{
+  "slots": [
+    {
+      "effect": "CamFX_Uber_CameraSim",
+      "key": "Camera",
+      "params": {
+        "Distortion": [
+          0.01,
+          0.03
+        ],
+        "CA_Pixels": [
+          1.0,
+          2.0
+        ],
+        "CA_Secondary": [
+          0.4,
+          0.8
+        ],
+        "CA_Prism": [
+          0.2,
+          0.6
+        ],
+        "CA_PrismAngle": [
+          -180,
+          180
+        ],
+        "CA_Wobble": [
+          0.3,
+          0.9
+        ],
+        "LoCA_R": [
+          0.3,
+          0.7
+        ],
+        "LoCA_B": [
+          0.9,
+          1.5
+        ],
+        "Soft_Center": [
+          0.3,
+          0.5
+        ],
+        "Soft_Edge": [
+          1.2,
+          2.0
+        ],
+        "Vignette": [
+          0.25,
+          0.45
+        ],
+        "ColorShading": [
+          0.1,
+          0.25
+        ],
+        "Gain": [
+          1.0,
+          2.5
+        ],
+        "Noise_Shot": [
+          0.01,
+          0.02
+        ],
+        "Noise_Read": [
+          0.003,
+          0.006
+        ],
+        "Saturation": [
+          0.7,
+          0.9
+        ],
+        "WB_Temp": [
+          -0.15,
+          0.15
+        ],
+        "WB_Tint": [
+          -0.1,
+          0.1
+        ],
+        "Contrast": [
+          1.05,
+          1.25
+        ],
+        "BlackLift": [
+          0.01,
+          0.04
+        ],
+        "FullWell": [
+          1.5,
+          3.0
+        ]
+      }
+    },
+    {
+      "effect": "33_Denoise_Smear",
+      "key": "Denoise",
+      "params": {
+        "LumaDenoise": [
+          0.2,
+          0.5
+        ],
+        "ChromaDenoise": [
+          0.7,
+          1.0
+        ],
+        "Radius": [
+          2,
+          4
+        ]
+      }
+    },
+    {
+      "effect": "34_Sharpen_Halo",
+      "key": "Sharpen",
+      "params": {
+        "Amount": [
+          0.8,
+          1.6
+        ],
+        "LumaOnly": [
+          0.2,
+          0.7
+        ]
+      }
+    },
+    {
+      "effect": "41_JPEG_DCT",
+      "key": "JPEG",
+      "params": {
+        "Quality": [
+          45,
+          70
+        ],
+        "ChromaQuality": [
+          45,
+          70
+        ]
+      }
+    }
+  ]
+}

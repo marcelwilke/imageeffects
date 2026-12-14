@@ -8,7 +8,8 @@ Liest alle hlsl/**/*.hlsl, wertet die Header-Zeilen aus
     // @Param <Name> <Default> <Min> <Max> <Beschreibung...>
     // @Color <Name> <R> <G> <B> <Beschreibung...>
 
-und erzeugt zwei Dinge in paste/:
+erzeugt zwei Dinge in paste/ und kopiert die HLSL-Dateien nach
+Plugins/CamFX/HLSL (Quelle fuer den Material-Builder des Plugins):
 
   1. <Effekt>.t3d.txt   - Text, den man direkt in den Unreal-Material-Editor
                           einfuegen kann (Strg+V). Enthaelt den Custom Node mit
@@ -181,8 +182,18 @@ def build(path, inputs):
     return "\n".join(blocks) + "\n"
 
 
+def sync_plugin():
+    dst = ROOT / "Plugins" / "CamFX" / "HLSL"
+    if not dst.parent.exists():
+        return
+    dst.mkdir(exist_ok=True)
+    for p in SRC.rglob("*.hlsl"):
+        (dst / p.name).write_bytes(p.read_bytes())
+
+
 def main():
     OUT.mkdir(exist_ok=True)
+    sync_plugin()
     md = ["# Inputs aller CamFX-Nodes", "",
           "Automatisch erzeugt von `tools/make_paste.py`. Reihenfolge = Reihenfolge im Custom Node.", ""]
     for p in sorted(SRC.rglob("*.hlsl")):

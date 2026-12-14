@@ -1,0 +1,27 @@
+{
+	"FileVersion": 3,
+	"Version": 1,
+	"VersionName": "1.0.0",
+	"FriendlyName": "CamFX",
+	"Description": "Seed-driven camera and image sensor degradation stack for post process materials.",
+	"Category": "Rendering",
+	"CreatedBy": "Marcel Wilke",
+	"CreatedByURL": "https://github.com/marcelwilke/imageeffects",
+	"DocsURL": "https://github.com/marcelwilke/imageeffects",
+	"CanContainContent": true,
+	"IsBetaVersion": false,
+	"IsExperimentalVersion": false,
+	"Installed": false,
+	"Modules": [
+		{
+			"Name": "CamFX",
+			"Type": "Runtime",
+			"LoadingPhase": "Default"
+		},
+		{
+			"Name": "CamFXEditor",
+			"Type": "Editor",
+			"LoadingPhase": "Default"
+		}
+	]
+}
